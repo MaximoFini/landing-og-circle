@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter, Montserrat } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
+import Analytics from './components/Analytics';
 import { SITE_URL } from './lib/site';
 
 const helveticaNow = localFont({
@@ -90,6 +91,7 @@ export default function RootLayout({
             rompe. Es 100% CSS: no necesita 'use client'. */}
         <div className="film-grain" aria-hidden="true" />
         {children}
+        <Analytics />
       </body>
     </html>
   );

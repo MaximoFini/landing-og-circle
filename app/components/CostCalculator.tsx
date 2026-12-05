@@ -13,7 +13,7 @@ import DemoModal, { OPEN_DEMO_EVENT } from './DemoModal';
 export default function CostCalculator() {
   return (
     <>
-      <div id="calculadora" className="calc-demo-cta-row">
+      <div id="calculadora" data-seccion="calculadora" className="calc-demo-cta-row">
         <p className="calc-demo-intro">
           Mirá por dentro el simulador de costos. Es uno de los beneficios de <strong>OG Circle</strong>.
         </p>
@@ -25,7 +25,7 @@ export default function CostCalculator() {
           className="liquid-glass calc-demo-cta"
           onClick={(e) => {
             e.preventDefault();
-            window.dispatchEvent(new CustomEvent(OPEN_DEMO_EVENT));
+            window.dispatchEvent(new CustomEvent(OPEN_DEMO_EVENT, { detail: { disparador: 'boton' } }));
           }}
         >
           Ver simulador <ArrowRight size={14} />

@@ -3,6 +3,19 @@ const nextConfig = {
   reactStrictMode: false,
   // Header X-Powered-By en cada respuesta, sin utilidad.
   poweredByHeader: false,
+  // Adblockers cortan us.i.posthog.com; el proxy es first-party (Bloque 17).
+  // Necesita ir con skipTrailingSlashRedirect, si no Next normaliza la URL
+  // con un redirect antes de aplicar el rewrite y PostHog pierde el POST.
+  skipTrailingSlashRedirect: true,
+  env: {
+    NEXT_PUBLIC_APP_ENV: process.env.VERCEL_ENV,
+  },
+  async rewrites() {
+    return [
+      { source: '/ingest/static/:path*', destination: 'https://us-assets.i.posthog.com/static/:path*' },
+      { source: '/ingest/:path*', destination: 'https://us.i.posthog.com/:path*' },
+    ];
+  },
   async headers() {
     return [
       {

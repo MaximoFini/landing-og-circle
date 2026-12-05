@@ -2,6 +2,7 @@
 
 import { ArrowRight, Lock } from 'lucide-react'
 import AgentQuote from './AgentQuote.jsx'
+import { track } from '../../lib/analytics/track'
 
 // Punto de entrada del contrato entre DemoModal.tsx y la demo portada.
 // Todo el markup vive dentro de .vg-demo (scope de app/styles/21-demo.css);
@@ -31,6 +32,7 @@ export default function DemoFlow({ onClose, onNavigate }) {
           href="#precios"
           className="btn btn-gold"
           onClick={(e) => {
+            track('demo_cta_click', {})
             if (!onNavigate) return
             e.preventDefault()
             onNavigate('#precios')
