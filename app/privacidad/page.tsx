@@ -19,16 +19,18 @@ export default function PrivacidadPage() {
         </Link>
 
         <h1>Política de Privacidad</h1>
-        <p className="legal-updated">Última actualización: 18 de agosto de 2026</p>
+        <p className="legal-updated">Última actualización: 5 de diciembre de 2026</p>
 
         <div className="legal-draft-notice">
           <p>
             <strong>Nota interna:</strong> este documento es un borrador redactado en base al funcionamiento
-            real del sitio y sus integraciones (formulario de contacto, cookies técnicas, uso de un proveedor
-            de IA de terceros y de una API de cotización). Antes de publicarlo debe ser revisado por un
-            abogado matriculado en Argentina para validar su ajuste a la Ley 25.326 de Protección de Datos
-            Personales, su Decreto Reglamentario y las disposiciones de la Agencia de Acceso a la Información
-            Pública (AAIP).
+            real del sitio y sus integraciones (formulario de contacto, cookies técnicas, analítica de
+            producto (PostHog), Meta Pixel, uso de un proveedor de IA de terceros y de una API de
+            cotización). Antes de publicarlo debe ser revisado por un abogado matriculado en Argentina para
+            validar su ajuste a la Ley 25.326 de Protección de Datos Personales, su Decreto Reglamentario y
+            las disposiciones de la Agencia de Acceso a la Información Pública (AAIP). <strong>Las secciones
+            3.6, 6.5, 6.6 y 7 (Bloque 17 — tracking) están pendientes de validación por VeGroup antes de
+            publicarse.</strong>
           </p>
         </div>
 
@@ -114,6 +116,32 @@ export default function PrivacidadPage() {
             conversación (nombre, número, y lo que decidas contarnos) quedan sujetos además a la política de
             privacidad propia de WhatsApp / Meta. Ver sección 6.3.
           </p>
+          <h3>3.6. Analítica de navegación (PostHog) y Meta Pixel</h3>
+          <p>
+            Mientras navegás el Sitio (fuera de la demo, cubierta en 3.1 a 3.4) recolectamos automáticamente,
+            con la herramienta <strong>PostHog</strong>:
+          </p>
+          <ul>
+            <li>Vistas de página y de qué sección veniste (por ejemplo, un parámetro de campaña de un anuncio).</li>
+            <li>Qué secciones de la página llegás a ver, y clics en los botones de registro, WhatsApp, el triage inicial, las preguntas frecuentes y el simulador de costos.</li>
+            <li>
+              Una <strong>grabación de tu sesión</strong> (movimientos de mouse/scroll y clics) para entender
+              cómo se usa el Sitio. Cualquier campo de texto que escribas (por ejemplo, en el formulario de la
+              demo o en el buscador de preguntas) queda <strong>enmascarado</strong>: la grabación nunca
+              muestra lo que tipeaste, sólo que hubo tipeo.
+            </li>
+            <li>Datos técnicos automáticos del navegador: país aproximado, tipo de dispositivo y de dónde veniste (referido, campaña publicitaria).</li>
+          </ul>
+          <p>
+            Además, usamos el <strong>Pixel de Meta</strong> para medir cuántas visitas y qué acciones en el
+            Sitio vienen de un anuncio de Meta/Instagram, y para mostrarte anuncios más relevantes de OG
+            Circle en esas plataformas.
+          </p>
+          <p>
+            Esta analítica no se activa si entrás desde un entorno de desarrollo o de prueba interno de
+            VeGroup, y las sesiones que identificamos como internas (del propio equipo) se excluyen de los
+            reportes.
+          </p>
         </section>
 
         <section id="s4">
@@ -166,21 +194,43 @@ export default function PrivacidadPage() {
             Podemos divulgar datos personales cuando así lo exija la ley, una orden judicial o un requerimiento
             válido de una autoridad competente.
           </p>
+          <h3>6.5. PostHog (analítica de producto y grabación de sesión)</h3>
+          <p>
+            Los datos de navegación descriptos en 3.6 (vistas, clics, secciones vistas, grabación de sesión
+            enmascarada y datos técnicos del navegador) se envían y almacenan en los servidores de{' '}
+            <strong>PostHog Inc.</strong>, con sede en Estados Unidos, que actúa como encargado del tratamiento
+            bajo nuestras instrucciones. Esos datos también los recibe la plataforma de OG Circle
+            (plataforma.ogcircle.com.ar), que comparte el mismo proyecto de PostHog que este Sitio para poder
+            seguir, de forma anónima, el camino completo desde que entrás acá hasta que te registrás o pagás.
+          </p>
+          <h3>6.6. Meta Pixel y Conversions API</h3>
+          <p>
+            Le enviamos a <strong>Meta Platforms, Inc.</strong> eventos de visita y de conversión (por ejemplo,
+            que llegaste a la sección de precios, o que completaste tu registro) para medir la efectividad de
+            nuestros anuncios en Meta/Instagram. Cuando ese envío incluye tu email o tu teléfono (por ejemplo,
+            al confirmar tu registro o tu pago en la plataforma), se lo mandamos siempre como un{' '}
+            <strong>hash irreversible (SHA-256)</strong>, nunca en texto plano: Meta no recibe tu email ni tu
+            teléfono legibles, sólo esa huella digital, que usa para hacer coincidir el evento con la cuenta
+            que vio el anuncio.
+          </p>
         </section>
 
         <section id="s7">
           <h2>7. Transferencia internacional de datos</h2>
           <p>
-            El envío de datos a Anthropic (sección 6.2) implica una transferencia internacional de datos hacia
-            un país que puede no contar con un nivel de protección adecuado según los estándares de la Ley
-            25.326. Realizamos esta transferencia limitada al contenido de tu consulta (no tus datos de
-            contacto) y en base a tu consentimiento al usar voluntariamente esa función de la demo.
+            El envío de datos a Anthropic (sección 6.2), a PostHog (sección 6.5) y a Meta (sección 6.6)
+            implica una transferencia internacional de datos hacia un país (Estados Unidos) que puede no
+            contar con un nivel de protección adecuado según los estándares de la Ley 25.326. En el caso de
+            PostHog y Meta, se trata de datos de navegación y, cuando corresponde, de un hash irreversible de
+            tu email/teléfono (nunca el dato en texto plano); en el caso de Anthropic, del contenido de tu
+            consulta en la demo (no tus datos de contacto). Esta transferencia se realiza en base a tu
+            consentimiento al usar el Sitio y sus funciones.
           </p>
           <div className="legal-callout">
             <p>
               Punto a validar con el abogado: si corresponde incorporar cláusulas contractuales adicionales o
-              alguna garantía específica exigida por la AAIP para este tipo de transferencia internacional de
-              datos hacia un proveedor de IA en Estados Unidos.
+              alguna garantía específica exigida por la AAIP para este tipo de transferencias internacionales
+              de datos hacia proveedores en Estados Unidos (IA, analítica de producto y publicidad).
             </p>
           </div>
         </section>
@@ -206,9 +256,18 @@ export default function PrivacidadPage() {
             comercialmente fuera del Sitio.
           </p>
           <p>
-            Podés bloquear o eliminar estas cookies desde la configuración de tu navegador; si lo hacés, es
-            posible que algunas funciones de la demo dejen de funcionar correctamente o se reinicien tus
-            límites de uso.
+            También usamos una <strong>cookie de PostHog</strong> que identifica tu navegador como visitante
+            anónimo, para poder asociar tus visitas al Sitio con un eventual registro posterior en la
+            plataforma (ogcircle.com.ar y plataforma.ogcircle.com.ar comparten dominio). Esta cookie viaja a
+            PostHog a través de un proxy propio del Sitio (no directo al dominio de PostHog), y el{' '}
+            <strong>Pixel de Meta</strong> deja su propia cookie técnica con el mismo fin de medición descripto
+            en la sección 6.6.
+          </p>
+          <p>
+            Podés bloquear o eliminar estas cookies desde la configuración de tu navegador, o usar un
+            bloqueador de rastreadores; si lo hacés, es posible que algunas funciones de la demo dejen de
+            funcionar correctamente, se reinicien tus límites de uso, o que no podamos asociar tu visita con tu
+            registro posterior.
           </p>
         </section>
 
@@ -222,11 +281,18 @@ export default function PrivacidadPage() {
             <li><strong>Rectificación:</strong> corregir datos inexactos o desactualizados.</li>
             <li><strong>Supresión:</strong> pedir que eliminemos tus datos cuando corresponda.</li>
             <li><strong>Retiro del consentimiento:</strong> oponerte a que sigamos usando tus datos para los fines de la sección 4.</li>
+            <li>
+              <strong>Oponerte a la analítica de navegación:</strong> pedir que dejemos de asociar tu
+              navegación del Sitio con PostHog o Meta (sección 3.6). Como alternativa inmediata, podés instalar
+              un bloqueador de rastreadores en tu navegador, que corta ese envío de datos sin que tengas que
+              esperar nuestra respuesta.
+            </li>
           </ul>
           <p>
             Para ejercer estos derechos, escribinos por los canales de la sección 14 indicando tu nombre y el
-            número de WhatsApp con el que interactuaste en el Sitio, para poder identificar tu registro.
-            Responderemos dentro de los plazos que establece la normativa vigente.
+            número de WhatsApp con el que interactuaste en el Sitio (o, si tu pedido es sobre la analítica de
+            navegación, la fecha aproximada y el dispositivo desde el que navegaste), para poder identificar tu
+            registro. Responderemos dentro de los plazos que establece la normativa vigente.
           </p>
           <div className="legal-callout">
             <p>

@@ -1,5 +1,7 @@
 'use client';
 
+import { track } from '../lib/analytics/track';
+
 const WHATSAPP_MESSAGE = `Hola, vengo de la web de VeGroup.
 Tengo una duda sobre OG Circle: `;
 
@@ -18,6 +20,7 @@ export default function WhatsAppFloat() {
       rel="noopener noreferrer"
       className="whatsapp-float"
       aria-label="Consultar por WhatsApp"
+      onClick={() => track('whatsapp_click', { ubicacion: 'flotante' })}
     >
       <span className="whatsapp-float-ping" aria-hidden="true" />
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

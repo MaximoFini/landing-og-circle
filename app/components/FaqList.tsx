@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FAQS } from '../data/faqs';
+import { track } from '../lib/analytics/track';
 
 const WHATSAPP_NUMBER = '5491176392303';
 
@@ -15,8 +16,16 @@ export default function FaqList() {
     const text = question.trim();
     if (!text) return;
     const message = `Hola, vengo de la web de VeGroup.\nTengo una pregunta que no está en las FAQ:\n${text}`;
+    // Sin el texto de la pregunta: es texto libre, nunca va como propiedad.
+    track('whatsapp_click', { ubicacion: 'faq_pregunta' });
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     setQuestion('');
+  };
+
+  const toggleFaq = (idx: number) => {
+    const abriendo = openFaq !== idx;
+    setOpenFaq(abriendo ? idx : null);
+    if (abriendo) track('faq_abierta', { pregunta_id: FAQS[idx].pregunta_id });
   };
 
   return (
@@ -25,7 +34,7 @@ export default function FaqList() {
                 <div className="faq-item" key={idx}>
                   <button
                     className="faq-question"
-                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    onClick={() => toggleFaq(idx)}
                   >
                     <span>{faq.q}</span>
                     <span>{openFaq === idx ? '−' : '+'}</span>

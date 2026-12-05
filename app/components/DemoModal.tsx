@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import { X } from 'lucide-react';
+import { track } from '../lib/analytics/track';
 
 /**
  * DemoFlow es React grande (AgentQuote 717 lineas, PriceStrategy 772 lineas,
@@ -46,9 +47,17 @@ export default function DemoModal({ defaultOpen = false }: { defaultOpen?: boole
   // `navigate`): reemplaza la devolucion de foco al disparador, que si no
   // arrastraba el scroll de vuelta a la calculadora.
   const navTargetRef = useRef<string | null>(null);
+  // Momento de apertura para `demo_cerrada{segundos}`; null una vez
+  // contabilizado el cierre, para no contarlo dos veces.
+  const abiertaDesdeRef = useRef<number | null>(null);
 
   const close = useCallback(() => {
     setVisible(false);
+    if (abiertaDesdeRef.current !== null) {
+      const segundos = Math.min(1800, Math.round((Date.now() - abiertaDesdeRef.current) / 1000));
+      track('demo_cerrada', { segundos });
+      abiertaDesdeRef.current = null;
+    }
     const reduceMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,8 +81,11 @@ export default function DemoModal({ defaultOpen = false }: { defaultOpen?: boole
 
   // Apertura por evento global.
   useEffect(() => {
-    const onOpenEvent = () => {
+    const onOpenEvent = (e: Event) => {
       triggerRef.current = document.activeElement as HTMLElement | null;
+      const disparador = (e as CustomEvent<{ disparador?: 'nav' | 'boton' }>).detail?.disparador ?? 'boton';
+      abiertaDesdeRef.current = Date.now();
+      track('demo_abierta', { disparador });
       setOpen(true);
     };
     window.addEventListener(OPEN_DEMO_EVENT, onOpenEvent);

@@ -12,6 +12,7 @@ import HeroVideo from './components/HeroVideo';
 import MoonLoader from './components/MoonLoader';
 import { registroHref } from './lib/site';
 import { buildStructuredData } from './lib/structured-data';
+import { trackAttrs } from './lib/analytics/attrs';
 
 /* Canvas de Three.js: `MoonLoader` difiere el import() de `Moon` (three +
    r3f) hasta despues de `load`, solo en pantallas anchas. */
@@ -70,7 +71,7 @@ export default function Home() {
             A6 · cuatro planos en Z: video / polvo / texto / numeros
             A5 · el suelo del hangar nace en su borde inferior
         ══════════════════════════════════════════ */}
-        <section className="hero-stage">
+        <section className="hero-stage" data-seccion="hero">
           {/* Plano 1 — video de fondo (el mas lejano) */}
           <div className="hero-layer hero-layer--video" aria-hidden="true">
             <HeroVideo />
@@ -128,6 +129,7 @@ export default function Home() {
               <div className="hero-cta-wrapper">
                 <a
                   href={registroHref('landing-hero')}
+                  {...trackAttrs('cta_registro_click', { origen: 'landing-hero' })}
                   className="liquid-glass"
                   style={{
                     color: '#fff',
@@ -161,14 +163,19 @@ export default function Home() {
             TRIAGE — Los tres perfiles
         ══════════════════════════════════════════ */}
         <div className="elegant-section">
-          <section className="triage-v2-section">
+          <section className="triage-v2-section" data-seccion="triage">
             <div className="triage-v2-strip">
               {[
-                { num: '01', quote: '"Nunca importé nada."', href: '#nosotros' },
-                { num: '02', quote: '"Ya importé y me fue mal."', href: '#problema' },
-                { num: '03', quote: '"Importo y quiero escalar."', href: '#pilares-servicio' },
+                { num: '01', quote: '"Nunca importé nada."', href: '#nosotros', perfil: 'nunca_importe' as const },
+                { num: '02', quote: '"Ya importé y me fue mal."', href: '#problema', perfil: 'me_fue_mal' as const },
+                { num: '03', quote: '"Importo y quiero escalar."', href: '#pilares-servicio', perfil: 'quiero_escalar' as const },
               ].map((item, i) => (
-                <a key={i} href={item.href} className="triage-v2-col">
+                <a
+                  key={i}
+                  href={item.href}
+                  {...trackAttrs('triage_elegido', { perfil: item.perfil })}
+                  className="triage-v2-col"
+                >
                   <span className="triage-v2-num" aria-hidden="true">{item.num}</span>
                   <p className="triage-v2-quote">{item.quote}</p>
                   <span className="triage-v2-cta">
@@ -215,7 +222,7 @@ export default function Home() {
           {/* ══════════════════════════════════════════
             PROBLEMA
         ══════════════════════════════════════════ */}
-          <section className="section-pad" id="problema">
+          <section className="section-pad" id="problema" data-seccion="problema">
             <div className="wrap">
               <span className="tag-label">Prueba de Realidad</span>
               <h2 style={{ marginBottom: '16px' }}>
@@ -234,10 +241,14 @@ export default function Home() {
               <span className="tag-label">Infraestructura</span>
               <h2 style={{ marginBottom: '16px' }}><span className="text-gradient">OG Circle</span>: todo lo que ponemos a tu disposición</h2>
 
-              <OGCircleFeatures />
+              <div data-seccion="pilares">
+                <OGCircleFeatures />
+              </div>
 
               {/* La demo real vive acá, pegada a la grilla que ya la lista como
-                el beneficio 02 — no es su propia seccion, es una de las 6. */}
+                el beneficio 02 — no es su propia seccion, es una de las 6.
+                El data-seccion="calculadora" vive en el propio div#calculadora
+                de CostCalculator.tsx. */}
               <CostCalculator />
             </div>
           </section>
@@ -247,7 +258,7 @@ export default function Home() {
             "Quiénes somos": respalda las features de Cross-border Financiero
             y Tracking antes de pasar a la parte de confianza/fundadores.
         ══════════════════════════════════════════ */}
-          <section className="section-pad" id="partners">
+          <section className="section-pad" id="partners" data-seccion="partners">
             <div className="wrap">
               <span className="tag-label">Partners</span>
               <h2 style={{ marginBottom: '32px' }}>Partners oficiales de OG Circle</h2>
@@ -283,7 +294,7 @@ export default function Home() {
           {/* ══════════════════════════════════════════
             QUIÉNES SOMOS
         ══════════════════════════════════════════ */}
-          <section className="section-pad" id="nosotros">
+          <section className="section-pad" id="nosotros" data-seccion="nosotros">
             <div className="wrap">
               <div className="founder-grid">
                 <div>
@@ -316,7 +327,7 @@ export default function Home() {
           {/* ══════════════════════════════════════════
             NO ES PARA VOS
         ══════════════════════════════════════════ */}
-          <section className="section-pad" id="no-es-para-vos">
+          <section className="section-pad" id="no-es-para-vos" data-seccion="no_es_para_vos">
             <div className="wrap">
               <span className="tag-label">Antes de anotarte</span>
               <h2 style={{ marginBottom: '24px' }}>Esto no es para vos si:</h2>
@@ -327,6 +338,7 @@ export default function Home() {
                     href={WHATSAPP_HREF}
                     target="_blank"
                     rel="noopener noreferrer"
+                    {...trackAttrs('whatsapp_click', { ubicacion: 'no_es_para_vos' })}
                     style={{ color: 'var(--accent-from)', textDecoration: 'underline', textUnderlineOffset: '3px', transition: 'opacity 0.2s' }}
                   >
                     escribinos por WhatsApp
@@ -341,7 +353,7 @@ export default function Home() {
           {/* ══════════════════════════════════════════
             PRECIOS
         ══════════════════════════════════════════ */}
-          <section className="section-pad" id="precios" style={{ background: 'rgba(255,255,255,0.01)' }}>
+          <section className="section-pad" id="precios" data-seccion="precios" style={{ background: 'rgba(255,255,255,0.01)' }}>
             <div className="wrap">
               <span className="tag-label" style={{ display: 'block', textAlign: 'center' }}>Membresía</span>
               <h2 style={{ textAlign: 'center', marginBottom: '12px' }}>Pago único. Acceso de por vida.</h2>
@@ -392,7 +404,12 @@ export default function Home() {
                   </ul>
 
                   <p className="price-group-title price-group-title--center">Tu acceso hoy</p>
-                  <a href={registroHref('landing-precios-avanzado')} className="price-cta btn-gradient" style={{ display: 'block', textAlign: 'center', padding: '14px', borderRadius: '12px', fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', color: '#050505' }}>
+                  <a
+                    href={registroHref('landing-precios-avanzado')}
+                    {...trackAttrs('cta_registro_click', { origen: 'landing-precios-avanzado' })}
+                    className="price-cta btn-gradient"
+                    style={{ display: 'block', textAlign: 'center', padding: '14px', borderRadius: '12px', fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', color: '#050505' }}
+                  >
                     Anotarme en OG Circle →
                   </a>
                   <p className="price-fineprint">
@@ -407,7 +424,7 @@ export default function Home() {
           {/* ══════════════════════════════════════════
             FAQ
         ══════════════════════════════════════════ */}
-          <section className="section-pad">
+          <section className="section-pad" id="faq" data-seccion="faq">
             <div className="wrap">
               <span className="tag-label">Respuestas Rápidas</span>
               <h2 style={{ marginBottom: '0' }}>Preguntas Frecuentes</h2>
@@ -426,7 +443,7 @@ export default function Home() {
       {/* ══════════════════════════════════════════
           FOOTER
       ══════════════════════════════════════════ */}
-      <footer className="site-footer">
+      <footer className="site-footer" data-seccion="footer">
         {/* Mismo campo de estrellas del hero (`.hero-layer--dust`), reusado
             como fondo puro decoracion: el contenido real del footer sigue
             siendo DOM normal encima. */}
@@ -462,7 +479,13 @@ export default function Home() {
             <span className="footer-contact-title">VEGROUP.COM.AR</span>
             <span>AMENÁBAR 2049 · BELGRANO, CABA</span>
             <span>
-              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-from)', transition: 'opacity 0.2s' }}>
+              <a
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...trackAttrs('whatsapp_click', { ubicacion: 'footer' })}
+                style={{ color: 'var(--accent-from)', transition: 'opacity 0.2s' }}
+              >
                 +54 9 11 7639-2303
               </a>
               {' · '}

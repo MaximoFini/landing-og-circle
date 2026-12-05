@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import TiltGrid from './TiltGrid';
+import { track } from '../lib/analytics/track';
 
 /**
  * "El Problema", paso a paso en vez de grilla.
@@ -38,6 +39,13 @@ export default function ProblemStepper() {
 
   const isClosing = step === TOTAL;
 
+  // `paso` es 1..TOTAL: la pantalla de cierre (step === TOTAL) no es un
+  // paso del catálogo, así que no manda evento.
+  const avanzarA = (nuevoStep: number) => {
+    setStep(nuevoStep);
+    if (nuevoStep < TOTAL) track('problema_paso', { paso: nuevoStep + 1 });
+  };
+
   if (viewAll) {
     return (
       <>
@@ -73,7 +81,7 @@ export default function ProblemStepper() {
             className="problem-stepper-dot"
             data-active={!isClosing && i === step ? '' : undefined}
             data-done={isClosing || i < step ? '' : undefined}
-            onClick={() => setStep(i)}
+            onClick={() => { if (i !== step) avanzarA(i); }}
           >
             {p.num}
           </button>
@@ -94,14 +102,14 @@ export default function ProblemStepper() {
                 <button
                   type="button"
                   className="problem-stepper-btn"
-                  onClick={() => setStep((s) => Math.min(s + 1, TOTAL))}
+                  onClick={() => avanzarA(Math.min(step + 1, TOTAL))}
                 >
                   Sí
                 </button>
                 <button
                   type="button"
                   className="problem-stepper-btn problem-stepper-btn--no"
-                  onClick={() => setStep((s) => Math.min(s + 1, TOTAL))}
+                  onClick={() => avanzarA(Math.min(step + 1, TOTAL))}
                 >
                   No
                 </button>
@@ -115,13 +123,21 @@ export default function ProblemStepper() {
           <p className="problem-stepper-closing-text">
             Ya viste los 4. Todos tienen la misma solución.
           </p>
-          <a href="#pilares-servicio" className="problem-stepper-cta liquid-glass">
+          <a
+            href="#pilares-servicio"
+            className="problem-stepper-cta liquid-glass"
+            onClick={() => track('problema_cta_click', {})}
+          >
             Conocé OG Circle →
           </a>
         </div>
       )}
 
-      <button type="button" className="problem-stepper-toggle" onClick={() => setViewAll(true)}>
+      <button
+        type="button"
+        className="problem-stepper-toggle"
+        onClick={() => { track('problema_ver_todo', {}); setViewAll(true); }}
+      >
         Ver los 4 de una →
       </button>
     </div>

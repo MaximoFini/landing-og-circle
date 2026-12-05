@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react';
 import AmbientAudio from './AmbientAudio';
 import { OPEN_DEMO_EVENT } from './DemoModal';
 import { registroHref } from '../lib/site';
+import { track } from '../lib/analytics/track';
 
 /**
  * Los unicos anclas del nav. `#no-es-para-vos` existe como seccion en
@@ -234,7 +235,7 @@ export default function SiteHeader() {
               aria-current={activeId === l.href.slice(1) ? 'true' : undefined}
               onClick={
                 l.href === DEMO_HREF
-                  ? () => window.dispatchEvent(new CustomEvent(OPEN_DEMO_EVENT))
+                  ? () => window.dispatchEvent(new CustomEvent(OPEN_DEMO_EVENT, { detail: { disparador: 'nav' } }))
                   : undefined
               }
             >
@@ -248,6 +249,7 @@ export default function SiteHeader() {
           <AmbientAudio className="nav-audio-toggle" />
           <a
             href={registroHref('landing-nav')}
+            onClick={() => track('cta_registro_click', { origen: 'landing-nav' })}
             className="nav-cta"
           >
             Quiero Aprender
@@ -298,7 +300,7 @@ export default function SiteHeader() {
               onClick={() => {
                 closeMenu();
                 if (l.href === DEMO_HREF) {
-                  window.dispatchEvent(new CustomEvent(OPEN_DEMO_EVENT));
+                  window.dispatchEvent(new CustomEvent(OPEN_DEMO_EVENT, { detail: { disparador: 'nav' } }));
                 }
               }}
               style={{
@@ -315,7 +317,10 @@ export default function SiteHeader() {
           <a
             href={registroHref('landing-menu-mobile')}
             className="mobile-nav-cta"
-            onClick={closeMenu}
+            onClick={() => {
+              track('cta_registro_click', { origen: 'landing-menu-mobile' });
+              closeMenu();
+            }}
             style={{
               padding: '14px 36px',
               borderRadius: '9999px',
