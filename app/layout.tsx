@@ -41,6 +41,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  // Verificación del dominio en Meta Business (VGRP-92): sale en <head> como <meta name="facebook-domain-verification">.
+  verification: {
+    other: { 'facebook-domain-verification': 'its2jjsmpsgddrcydh1e6ui4affsfr' },
+  },
   openGraph: {
     title: 'OG Circle by VEGROUP — Importá desde cualquier parte del mundo',
     description: 'El método para importar que ya usaron cientos de personas en Argentina.',
