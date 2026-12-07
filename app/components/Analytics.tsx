@@ -42,25 +42,40 @@ function marcarInternoSiCorresponde(posthog: typeof import('posthog-js').default
   }
 }
 
+/* Separado de `window.fbq` a propósito: en producción ya hay OTRO pixel de
+   Meta cargado fuera de este repo (ninguna página de `landing-og` lo inyecta;
+   lo pone algo externo a este código). Si el guard de abajo fuera
+   `!PIXEL_ID || window.fbq`, ese pixel ajeno ganaría la carrera (carga antes
+   que nuestro efecto diferido) y nuestro propio `fbq('init', PIXEL_ID)` jamás
+   correría. Meta soporta varios pixels sobre el mismo `fbq` compartido: no
+   hace falta "ganarle" al otro, solo registrar el nuestro además del que ya
+   esté. */
+let pixelPropioInicializado = false;
+
 function cargarPixel() {
-  if (!PIXEL_ID || window.fbq) return;
+  if (!PIXEL_ID || pixelPropioInicializado) return;
 
-  /* biome-ignore lint/suspicious/noExplicitAny: snippet oficial de Meta, no se reescribe a mano */
-  const w = window as any;
-  w.fbq = function fbq(...args: unknown[]) {
-    (w.fbq.queue = w.fbq.queue || []).push(args);
-  };
-  w.fbq.queue = [];
-  w.fbq.loaded = true;
-  w.fbq.version = '2.0';
+  if (!window.fbq) {
+    /* biome-ignore lint/suspicious/noExplicitAny: snippet oficial de Meta, no se reescribe a mano */
+    const w = window as any;
+    w.fbq = function fbq(...args: unknown[]) {
+      (w.fbq.queue = w.fbq.queue || []).push(args);
+    };
+    w.fbq.queue = [];
+    w.fbq.loaded = true;
+    w.fbq.version = '2.0';
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-  document.head.appendChild(script);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+  }
 
-  w.fbq('init', PIXEL_ID);
-  w.fbq('track', 'PageView');
+  // `trackSingle`, no `track`: así el evento va solo a NUESTRO pixel, no
+  // también al pixel ajeno que pueda compartir este mismo `fbq`.
+  window.fbq?.('init', PIXEL_ID);
+  window.fbq?.('trackSingle', PIXEL_ID, 'PageView');
+  pixelPropioInicializado = true;
 }
 
 async function cargarPostHog() {
@@ -120,7 +135,9 @@ function observarSecciones() {
         if (!seccion || vistas.has(seccion)) continue;
         vistas.add(seccion);
         track('seccion_vista', { seccion });
-        if (seccion === 'precios') window.fbq?.('track', 'ViewContent');
+        if (seccion === 'precios' && PIXEL_ID && pixelPropioInicializado) {
+          window.fbq?.('trackSingle', PIXEL_ID, 'ViewContent');
+        }
         observer.unobserve(entry.target);
       }
     },
