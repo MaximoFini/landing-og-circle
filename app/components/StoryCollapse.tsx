@@ -4,24 +4,34 @@ import { useState } from 'react';
 
 const TIMELINE = [
   {
+    year: '2018',
+    title: 'La primera importación.',
+    text: 'Joaquín y yo traemos nuestros primeros productos desde China.',
+  },
+  {
     year: '2022',
-    title: 'Contenido próximamente.',
-    text: 'Contenido próximamente.',
+    title: 'De importar a vender.',
+    text: 'Lo que traíamos empezó a moverse y crecimos hasta abrir nuestros negocios físicos.',
   },
   {
     year: '2023',
-    title: 'Contenido próximamente.',
-    text: 'Contenido próximamente.',
+    title: 'Negocios propios.',
+    text: 'Cada importación nos enseñaba algo nuevo: costos, tiempos, proveedores y qué se vende de verdad.',
   },
   {
     year: '2024',
-    title: 'Contenido próximamente.',
-    text: 'Contenido próximamente.',
+    title: 'La transición.',
+    text: 'Constituimos la empresa en Argentina para importar desde China y ofrecer el servicio a otros.',
   },
   {
     year: '2025',
-    title: 'Contenido próximamente.',
-    text: 'Contenido próximamente.',
+    title: 'Nace VEGROUP.',
+    text: 'La logística que usábamos para nosotros pasa a estar disponible para cualquier importador.',
+  },
+  {
+    year: '2026',
+    title: 'VEGROUP se consolida.',
+    text: 'Más de 2.000 personas por mes confían su carga en nosotros. Y de todo lo aprendido nace OG Circle.',
   },
 ];
 
